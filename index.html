@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="de" spellcheck="false">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RechtUnkompliziert — Rechtsberatung, die jeder versteht.</title>
+<meta name="description" content="Schildern Sie Ihren Fall online. Eine KI erstellt eine erste Einschätzung, ein zugelassener Anwalt prüft sie. Bezahlt wird erst nach der Beratung." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink:        #0E3A47;
+    --ink-soft:   #1A4D5C;
+    --coral:      #E76F51;
+    --coral-deep: #C25538;
+    --coral-soft: #FBE3DA;
+    --seafoam:    #2A9D8F;
+    --seafoam-soft: #D6EDE9;
+    --cream:      #FAF7F0;
+    --paper:      #F2EEE3;
+    --text:       #1F2937;
+    --text-mid:   #4A5568;
+    --text-muted: #7B8590;
+    --rule:       #E5E0D2;
+    --rule-strong:#C9C2AE;
+    --shadow-sm:  0 1px 2px rgba(14, 58, 71, 0.04);
+    --shadow-md:  0 8px 28px rgba(14, 58, 71, 0.07);
+    --shadow-lg:  0 24px 60px rgba(14, 58, 71, 0.10);
+    --serif:      'Fraunces', Georgia, serif;
+    --sans:       'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--ink); color: var(--cream); }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Layout ---------- */
+  .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- Reusable bits ---------- */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--coral);
+  }
+  .kicker::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: var(--coral);
+  }
+  .display {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--ink);
+    margin: 0;
+  }
+  .display em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    color: var(--coral);
+  }
+  .h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-variation-settings: "opsz" 80, "SOFT" 50;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin: 0 0 24px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--coral);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--coral-deep); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--rule-strong);
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-ghost-light {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .btn-ghost-light:hover { border-color: rgba(255, 255, 255, 0.85); }
+  .btn .arrow { transition: transform 0.25s ease; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 247, 240, 0.85);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    font-variation-settings: "opsz" 60, "SOFT" 50;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .brand b { color: var(--coral); font-weight: 500; }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+  .nav a { transition: color 0.2s ease; }
+  .nav a:hover { color: var(--ink); }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-mid);
+    padding: 8px 4px;
+  }
+  .lang-switch svg { width: 14px; height: 14px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 80px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .hero-text > * { opacity: 0; transform: translateY(14px); animation: fadeUp 0.85s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero-text > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-text > *:nth-child(2) { animation-delay: 0.18s; }
+  .hero-text > *:nth-child(3) { animation-delay: 0.32s; }
+  .hero-text > *:nth-child(4) { animation-delay: 0.46s; }
+  .hero-text > *:nth-child(5) { animation-delay: 0.58s; }
+
+  .hero h1.display {
+    font-size: clamp(48px, 6.5vw, 88px);
+    margin: 22px 0 28px;
+  }
+  .hero .lead {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--text-mid);
+    max-width: 540px;
+    margin: 0 0 36px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+  .trust-row > span { display: inline-flex; align-items: center; gap: 8px; }
+  .trust-row svg { width: 16px; height: 16px; color: var(--seafoam); }
+
+  /* ---------- Hero visual: a mock "geprüfte Einschätzung" letter ---------- */
+  .hero-visual { position: relative; opacity: 0; animation: fadeUp 1s 0.4s cubic-bezier(.2,.7,.2,1) forwards; }
+  .doc {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 40px 38px 36px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    transform: rotate(-1.2deg);
+    transition: transform 0.4s ease;
+  }
+  .doc:hover { transform: rotate(-0.6deg) translateY(-3px); }
+  .doc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .doc-letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 22px;
+  }
+  .doc-brand {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-variation-settings: "opsz" 60;
+    color: var(--ink);
+  }
+  .doc-brand b { color: var(--coral); font-weight: 500; }
+  .doc-ref {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: right;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+  .doc-subject {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin: 0 0 6px;
+  }
+  .doc-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-variation-settings: "opsz" 100, "SOFT" 50;
+    color: var(--ink);
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .doc-body {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text-mid);
+  }
+  .doc-body p { margin: 0 0 12px; }
+  .doc-body p:last-child { margin-bottom: 0; }
+  .doc-highlight {
+    background: linear-gradient(transparent 60%, var(--coral-soft) 60%);
+    padding: 0 2px;
+  }
+  .doc-stamp {
+    position: absolute;
+    bottom: -22px;
+    right: -22px;
+    background: var(--seafoam);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-md);
+    transform: rotate(4deg);
+  }
+  .doc-stamp svg { width: 14px; height: 14px; }
+
+  .doc-shadow {
+    position: absolute;
+    inset: 14px -10px -10px 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    z-index: -1;
+    transform: rotate(2deg);
+  }
+
+  /* ---------- Stats / trust strip ---------- */
+  .stats {
+    background: var(--ink);
+    color: #fff;
+    padding: 50px 0;
+  }
+  .stats .wrap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #fff;
+  }
+  .stat-num em {
+    font-style: italic;
+    color: var(--coral);
+    font-variation-settings: "opsz" 144, "WONK" 1;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--seafoam-soft);
+    margin-top: 10px;
+    line-height: 1.5;
+    max-width: 200px;
+  }
+
+  /* ---------- Process section ---------- */
+  .process {
+    padding: 120px 0 110px;
+    background: var(--cream);
+    position: relative;
+  }
+  .process-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 80px;
+  }
+  .process-head .h2 { margin: 18px 0 0; max-width: 580px; }
+  .process-head p {
+    font-size: 16px;
+    color: var(--text-mid);
+    max-width: 460px;
+    margin: 0;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .step {
+    padding: 36px 28px 36px 0;
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--coral);
+    font-variation-settings: "opsz" 60, "WONK" 1;
+    letter-spacing: 0.02em;
+  }
+  .step-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    font-variation-settings: "opsz" 80;
+    color: var(--ink);
+    margin: 16px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .step-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-mid);
+    margin: 0;
+    max-width: 240px;
+  }
+  .step-icon {
+    margin-bottom: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--seafoam-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--seafoam);
+  }
+  .step-icon svg { width: 20px; height: 20px; }
+  .step:last-child .step-icon { background: var(--coral-soft); color: var(--coral); }
+
+  /* ---------- Areas grid ---------- */
+  .areas {
+    background: var(--paper);
+    padding: 120px 0;
+  }
+  .areas-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 60px;
+  }
+  .areas-head p {
+    font-size: 16px;
+    color: var(--text-mid);
+    max-width: 480px;
+    margin: 0;
+  }
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .area-card {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+  }
+  .area-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--rule-strong);
+  }
+  .area-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--seafoam-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--seafoam);
+  }
+  .area-icon svg { width: 22px; height: 22px; }
+  .area-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    font-variation-settings: "opsz" 80;
+    color: var(--ink);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .area-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text-mid);
+    margin: 0;
+  }
+  .area-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .area-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    background: transparent;
+  }
+  .area-card.cta {
+    background: var(--ink);
+    color: var(--seafoam-soft);
+    border-color: var(--ink);
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .area-card.cta .area-title { color: #fff; }
+  .area-card.cta .area-desc { color: var(--seafoam-soft); }
+  .area-card.cta .area-icon { background: rgba(231, 111, 81, 0.15); color: var(--coral); }
+  .area-card.cta:hover { background: var(--ink-soft); }
+
+  /* ---------- Hybrid model section ---------- */
+  .hybrid {
+    padding: 130px 0;
+    background: var(--cream);
+  }
+  .hybrid-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 70px;
+  }
+  .hybrid-head .kicker { justify-content: center; }
+  .hybrid-head .kicker::before { display: none; }
+  .hybrid-head .h2 { margin-top: 18px; }
+  .hybrid-head p {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.65;
+    margin: 18px 0 0;
+  }
+  .hybrid-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 40px;
+    align-items: stretch;
+  }
+  .hybrid-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+  }
+  .hybrid-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--coral);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .hybrid-card h3 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    font-variation-settings: "opsz" 100, "SOFT" 50;
+    color: var(--ink);
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .hybrid-card p.role {
+    font-size: 14.5px;
+    color: var(--text-mid);
+    margin: 0 0 24px;
+    line-height: 1.6;
+  }
+  .hybrid-features {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hybrid-features li {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+  .hybrid-features li svg {
+    width: 14px;
+    height: 14px;
+    margin-top: 4px;
+    flex-shrink: 0;
+    color: var(--seafoam);
+  }
+  .hybrid-bridge {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-muted);
+  }
+  .hybrid-bridge .b-arrow {
+    width: 60px;
+    height: 1px;
+    background: var(--rule-strong);
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .hybrid-bridge .b-arrow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    border-top: 1px solid var(--rule-strong);
+    border-right: 1px solid var(--rule-strong);
+    transform: rotate(45deg);
+  }
+  .hybrid-bridge span {
+    font-family: var(--serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 80, "WONK" 1;
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+
+  /* ---------- Promise centerpiece ---------- */
+  .promise {
+    background: var(--ink);
+    color: #fff;
+    padding: 130px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .promise::before {
+    content: "“";
+    position: absolute;
+    top: -40px;
+    left: -20px;
+    font-family: var(--serif);
+    font-size: 480px;
+    line-height: 1;
+    color: rgba(231, 111, 81, 0.10);
+    pointer-events: none;
+    font-variation-settings: "opsz" 144;
+  }
+  .promise .wrap { position: relative; z-index: 2; max-width: 880px; text-align: center; }
+  .promise .kicker { justify-content: center; color: var(--coral); }
+  .promise .kicker::before { background: var(--coral); }
+  .promise h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 80;
+    font-size: clamp(40px, 5.5vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin: 26px 0 28px;
+  }
+  .promise h2 em {
+    font-style: italic;
+    color: var(--coral);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  .promise p {
+    font-size: 18px;
+    color: var(--seafoam-soft);
+    max-width: 620px;
+    margin: 0 auto 40px;
+    line-height: 1.65;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    padding: 120px 0;
+    background: var(--cream);
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .faq-aside .h2 { margin-bottom: 16px; }
+  .faq-aside p {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.65;
+    margin: 0 0 28px;
+  }
+  .faq-list { border-top: 1px solid var(--rule-strong); }
+  .faq-item {
+    border-bottom: 1px solid var(--rule);
+  }
+  .faq-q {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 24px 0;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    font-variation-settings: "opsz" 80;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    letter-spacing: -0.005em;
+    transition: color 0.2s ease;
+  }
+  .faq-q:hover { color: var(--coral); }
+  .faq-q .icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+  }
+  .faq-item[open] .faq-q .icon { transform: rotate(45deg); color: var(--coral); }
+  .faq-a {
+    padding: 0 0 24px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-mid);
+    max-width: 580px;
+  }
+
+  /* ---------- Final CTA ---------- */
+  .cta-final {
+    padding: 110px 0;
+    background: var(--paper);
+    text-align: center;
+    border-top: 1px solid var(--rule);
+  }
+  .cta-final h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 80;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 28px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-final h2 em {
+    font-style: italic;
+    color: var(--coral);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  .cta-final p {
+    font-size: 17px;
+    color: var(--text-mid);
+    max-width: 540px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+  .cta-final .hero-ctas { justify-content: center; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--ink);
+    color: var(--seafoam-soft);
+    padding: 80px 0 36px;
+    font-size: 14px;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+  .foot-brand {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 500;
+    font-variation-settings: "opsz" 100;
+    color: #fff;
+    margin: 0 0 14px;
+  }
+  .foot-brand b { color: var(--coral); font-weight: 500; }
+  .foot-tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--seafoam-soft);
+    font-variation-settings: "opsz" 80, "WONK" 1;
+    max-width: 320px;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .foot-col h4 {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--coral);
+    margin: 0 0 18px;
+  }
+  .foot-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .foot-col a { transition: color 0.2s ease; }
+  .foot-col a:hover { color: #fff; }
+  .foot-bottom {
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ---------- Animations ---------- */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-grid, .process-head, .areas-head, .faq-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .hero { padding: 60px 0 80px; }
+    .hero h1.display { font-size: 56px; }
+    .stats .wrap { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step { border-bottom: 1px solid var(--rule); padding: 28px 22px 28px 0; }
+    .step:nth-child(2) { border-right: none; }
+    .step:nth-child(3), .step:nth-child(4) { border-bottom: none; }
+    .areas-grid { grid-template-columns: 1fr 1fr; }
+    .hybrid-grid { grid-template-columns: 1fr; }
+    .hybrid-bridge { padding: 16px 0; }
+    .hybrid-bridge .b-arrow { transform: rotate(90deg); }
+    .nav { display: none; }
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .promise::before { font-size: 280px; top: -10px; left: -20px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .hero h1.display { font-size: 44px; }
+    .areas-grid { grid-template-columns: 1fr; }
+    .stats .wrap { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .stat-num { font-size: 44px; }
+    .doc { padding: 28px 24px 26px; }
+    .doc-stamp { right: 0; bottom: -16px; padding: 10px 16px; font-size: 11px; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .foot-bottom { flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#"><span>Recht</span><b>Unkompliziert</b></a>
+    <nav class="nav">
+      <a href="#prozess">Wie's funktioniert</a>
+      <a href="#gebiete">Rechtsgebiete</a>
+      <a href="#hybrid">KI &amp; Anwalt</a>
+      <a href="#faq">Fragen</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="lang-switch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        DE
+      </a>
+      <a href="#start" class="btn btn-primary">Fall starten <span class="arrow">→</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="kicker">Rechtsberatung neu gedacht</span>
+        <h1 class="display">Recht, das jeder <em>versteht</em>.</h1>
+        <p class="lead">Schildern Sie Ihren Fall online. Eine KI erstellt eine erste Einschätzung, ein zugelassener Anwalt prüft sie persönlich. Bezahlt wird erst danach — und nur, wenn Sie zufrieden sind.</p>
+        <div class="hero-ctas">
+          <a href="#start" class="btn btn-primary">Fall jetzt schildern <span class="arrow">→</span></a>
+          <a href="#prozess" class="btn btn-ghost">So funktioniert's</a>
+        </div>
+        <div class="trust-row">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/><path d="m9 12 2 2 4-4"/></svg>Anwaltlich geprüft</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>DSGVO-konform</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14M5 12h14M9 4l-2 16M15 4l2 16"/></svg>Mehrsprachig</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="doc-shadow"></div>
+        <div class="doc">
+          <div class="doc-letterhead">
+            <span class="doc-brand"><span>Recht</span><b>Unkompliziert</b></span>
+            <div class="doc-ref">Az. RU-2026-04217<br>14. Mai 2026</div>
+          </div>
+          <p class="doc-subject">Mietrecht · Nebenkostenabrechnung</p>
+          <h3 class="doc-title">Rechtliche Einschätzung Ihres Falls</h3>
+          <div class="doc-body">
+            <p>Sehr geehrte Frau Bauer,</p>
+            <p>nach Prüfung der von Ihnen übermittelten Nebenkostenabrechnung vom <span class="doc-highlight">12.03.2026</span> kommen wir zu folgendem Ergebnis:</p>
+            <p>Die Position „Hausmeisterservice" in Höhe von 412,80&nbsp;€ ist <span class="doc-highlight">nicht in voller Höhe umlagefähig</span>. Wir empfehlen, der Abrechnung schriftlich zu widersprechen — einen Musterbrief finden Sie im Anhang…</p>
+          </div>
+          <div class="doc-stamp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>
+            Anwaltlich geprüft
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== STATS ============== -->
+<section class="stats">
+  <div class="wrap">
+    <div>
+      <div class="stat-num"><em>12.400</em></div>
+      <div class="stat-label">geprüfte Einschätzungen seit Gründung</div>
+    </div>
+    <div>
+      <div class="stat-num"><em>48</em>h</div>
+      <div class="stat-label">durchschnittliche Antwortzeit</div>
+    </div>
+    <div>
+      <div class="stat-num"><em>4,8</em>/5</div>
+      <div class="stat-label">aus 2.300 Bewertungen</div>
+    </div>
+    <div>
+      <div class="stat-num"><em>9</em></div>
+      <div class="stat-label">unterstützte Sprachen</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PROCESS ============== -->
+<section class="process" id="prozess">
+  <div class="wrap reveal">
+    <div class="process-head">
+      <div>
+        <span class="kicker">So funktioniert's</span>
+        <h2 class="h2">In vier Schritten zu Ihrer geprüften Einschätzung.</h2>
+      </div>
+      <p>Kein Behördendeutsch. Keine versteckten Gebühren. Sie schildern Ihren Fall — wir kümmern uns um den Rest.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+        <span class="step-num">No. 01 / Sie</span>
+        <h3 class="step-title">Fall schildern</h3>
+        <p class="step-desc">Online-Formular ausfüllen — geführt, in einfacher Sprache, in unter zehn Minuten.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 2v4M15 2v4M9 14h.01M15 14h.01M9 17h.01M15 17h.01"/></svg></div>
+        <span class="step-num">No. 02 / KI</span>
+        <h3 class="step-title">Erste Analyse</h3>
+        <p class="step-desc">Unsere lokal gehostete KI fasst Ihren Fall zusammen und erstellt eine erste rechtliche Einschätzung.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m22 11-3 3-2-2"/></svg></div>
+        <span class="step-num">No. 03 / Anwalt</span>
+        <h3 class="step-title">Anwaltliche Prüfung</h3>
+        <p class="step-desc">Ein zugelassener Anwalt aus dem zuständigen Fachteam prüft, ergänzt und unterzeichnet.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg></div>
+        <span class="step-num">No. 04 / Sie</span>
+        <h3 class="step-title">Antwort erhalten</h3>
+        <p class="step-desc">Ihre Einschätzung kommt per E-Mail — bei komplexen Fällen folgt eine 1:1-Beratung per Video.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== AREAS ============== -->
+<section class="areas" id="gebiete">
+  <div class="wrap reveal">
+    <div class="areas-head">
+      <div>
+        <span class="kicker">Rechtsgebiete</span>
+        <h2 class="h2">Wir helfen Ihnen bei den Themen, die Sie wirklich betreffen.</h2>
+      </div>
+      <p>Spezialisierte Anwaltsteams für Verbraucherthemen. Wenn Ihr Fall nicht passt, sagen wir es Ihnen sofort — und kostenlos.</p>
+    </div>
+
+    <div class="areas-grid">
+      <div class="area-card">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div>
+        <h3 class="area-title">Verbraucher&shy;schutz</h3>
+        <p class="area-desc">Wenn ein Kauf, Vertrag oder Online-Bestellung schief geht — wir kennen Ihre Rechte.</p>
+        <div class="area-tags">
+          <span class="area-tag">Widerruf</span>
+          <span class="area-tag">Reklamation</span>
+          <span class="area-tag">Online-Käufe</span>
+        </div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3 class="area-title">Mietrecht</h3>
+        <p class="area-desc">Nebenkosten, Kündigung, Mängel, Mieterhöhung — wir prüfen, was Vermieter wirklich verlangen dürfen.</p>
+        <div class="area-tags">
+          <span class="area-tag">Nebenkosten</span>
+          <span class="area-tag">Kündigung</span>
+          <span class="area-tag">Mängel</span>
+        </div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h3 class="area-title">Arbeitsrecht</h3>
+        <p class="area-desc">Kündigung, Abmahnung, ausstehender Lohn — schnelle Einschätzung in dem Bereich, in dem Fristen zählen.</p>
+        <div class="area-tags">
+          <span class="area-tag">Kündigung</span>
+          <span class="area-tag">Abmahnung</span>
+          <span class="area-tag">Lohn</span>
+        </div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 class="area-title">Mängelgewähr</h3>
+        <p class="area-desc">Defekte Ware, mangelhafte Reparatur, Reklamation: Was steht Ihnen tatsächlich zu?</p>
+        <div class="area-tags">
+          <span class="area-tag">Garantie</span>
+          <span class="area-tag">Umtausch</span>
+          <span class="area-tag">Reparatur</span>
+        </div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3 class="area-title">Sozialrecht</h3>
+        <p class="area-desc">Bürgergeld-Bescheide, BAföG, Krankenkasse, Rentenfragen — wir helfen, wenn das Amt unklar bleibt.</p>
+        <div class="area-tags">
+          <span class="area-tag">Bürgergeld</span>
+          <span class="area-tag">BAföG</span>
+          <span class="area-tag">Bescheid</span>
+        </div>
+      </div>
+      <a href="#" class="area-card cta">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+        <h3 class="area-title">Alle Gebiete</h3>
+        <p class="area-desc">Auch IT-Recht, Reiserecht, Familienrecht und mehr. Übersicht ansehen.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== HYBRID MODEL ============== -->
+<section class="hybrid" id="hybrid">
+  <div class="wrap reveal">
+    <div class="hybrid-head">
+      <span class="kicker">KI &amp; Anwalt</span>
+      <h2 class="h2">Geschwindigkeit der Maschine.<br>Verantwortung des Menschen.</h2>
+      <p>Wir kombinieren beides — und ziehen die Grenze klar. Die KI bereitet vor, ein zugelassener Anwalt entscheidet.</p>
+    </div>
+    <div class="hybrid-grid">
+      <div class="hybrid-card">
+        <div class="hybrid-eyebrow">Maschine</div>
+        <h3>Die KI</h3>
+        <p class="role">Lokal gehostetes Sprachmodell — keine Daten verlassen unsere Infrastruktur.</p>
+        <ul class="hybrid-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Strukturiert Ihre Angaben in einen juristischen Sachverhalt</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Identifiziert relevante Normen, Fristen und Rechtsprechung</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Übersetzt automatisch in 9 Sprachen</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Erstellt einen ersten Antwortentwurf in Minuten</li>
+        </ul>
+      </div>
+
+      <div class="hybrid-bridge">
+        <div class="b-arrow"></div>
+        <span>wird geprüft von</span>
+      </div>
+
+      <div class="hybrid-card">
+        <div class="hybrid-eyebrow">Mensch</div>
+        <h3>Der Anwalt</h3>
+        <p class="role">Zugelassen, spezialisiert, persönlich verantwortlich für jede Einschätzung.</p>
+        <ul class="hybrid-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Prüft Sachverhalt, Normen und Schlussfolgerungen kritisch</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Korrigiert oder ergänzt, wo es nötig ist</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Berät persönlich per Video, wenn der Fall es verlangt</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Unterzeichnet jede Einschätzung mit eigenem Namen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PROMISE ============== -->
+<section class="promise">
+  <div class="wrap reveal">
+    <span class="kicker">Faires Modell</span>
+    <h2>Sie zahlen erst, wenn Sie Ihre <em>Einschätzung</em> in der Hand halten.</h2>
+    <p>Keine Abos. Keine Mindestlaufzeit. Keine versteckten Kosten. Bezahlung auf Rechnung — und nur, wenn Sie tatsächlich eine geprüfte Einschätzung erhalten haben.</p>
+    <a href="#start" class="btn btn-primary">Fall jetzt schildern <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- ============== FAQ ============== -->
+<section class="faq" id="faq">
+  <div class="wrap reveal">
+    <div class="faq-grid">
+      <div class="faq-aside">
+        <span class="kicker">Fragen &amp; Antworten</span>
+        <h2 class="h2">Was Sie sich vermutlich gerade fragen.</h2>
+        <p>Sie finden hier keine Antwort? Schreiben Sie uns. Eine echte Person aus unserem Team meldet sich innerhalb von 24 Stunden zurück.</p>
+        <a href="#" class="btn btn-ghost">Frage stellen <span class="arrow">→</span></a>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary class="faq-q">
+            Worin unterscheidet sich das von einer kostenlosen Chat-KI?
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-a">Eine offene Chat-KI gibt Ihnen einen ersten Eindruck — übernimmt aber keine Verantwortung. Bei uns prüft ein zugelassener Anwalt jede Einschätzung persönlich, signiert sie und haftet für ihren Inhalt. Sie bekommen ein juristisch belastbares Dokument, kein Forum-Gespräch.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">
+            Was kostet die Beratung?
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-a">Eine geprüfte Erst­einschätzung kostet je nach Komplexität zwischen 39&nbsp;€ und 89&nbsp;€. Den Festpreis sehen Sie, bevor Sie absenden — und die Rechnung kommt erst, nachdem Sie die Einschätzung erhalten haben.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">
+            Was passiert mit meinen Daten?
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-a">Ihre Daten bleiben in Deutschland. Unser Sprachmodell läuft auf eigenen Servern — es gibt kein Outsourcing an Dritte und keine Übermittlung an OpenAI, Anthropic oder andere Anbieter. Wir sind vollständig DSGVO-konform und einer Datenschutzbeauftragten unterstellt.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">
+            Was, wenn mein Fall zu kompliziert für eine schriftliche Einschätzung ist?
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-a">Dann sagen wir Ihnen das offen — bevor Sie zahlen. In komplexen Fällen bieten wir eine 1:1-Videoberatung mit einem Fachanwalt an, oder verweisen Sie an eine Kanzlei, wenn das die bessere Lösung ist.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">
+            Spreche ich mit einer Maschine oder mit einem Menschen?
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-a">Mit beiden — in dieser Reihenfolge: Die KI hilft Ihnen, den Fall strukturiert zu erfassen. Die rechtliche Verantwortung trägt aber immer ein Mensch. Auf jeder Einschätzung steht der Name des prüfenden Anwalts.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CTA FINAL ============== -->
+<section class="cta-final" id="start">
+  <div class="wrap reveal">
+    <h2>Ihr Fall ist nicht <em>kompliziert</em>.<br>Er braucht nur jemanden, der zuhört.</h2>
+    <p>Schildern Sie ihn in unter zehn Minuten. Innerhalb von 48 Stunden haben Sie eine geprüfte rechtliche Einschätzung im Postfach.</p>
+    <div class="hero-ctas">
+      <a href="#" class="btn btn-primary">Fall jetzt schildern <span class="arrow">→</span></a>
+      <a href="#" class="btn btn-ghost">Anwalt sprechen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand"><span>Recht</span><b>Unkompliziert</b></p>
+        <p class="foot-tag">Recht ist da, um Menschen zu helfen — nicht, um sie zu verwirren.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="#">Wie's funktioniert</a></li>
+          <li><a href="#">Rechtsgebiete</a></li>
+          <li><a href="#">Preise</a></li>
+          <li><a href="#">Mehrsprachig</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Unternehmen</h4>
+        <ul>
+          <li><a href="#">Über uns</a></li>
+          <li><a href="#">Anwaltsteam</a></li>
+          <li><a href="#">Karriere</a></li>
+          <li><a href="#">Presse</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutz</a></li>
+          <li><a href="#">AGB</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 RechtUnkompliziert GmbH · Frankfurt am Main</span>
+      <span>Made with care, geprüft mit Sorgfalt.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal-on-scroll
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => io.observe(r));
+  } else {
+    reveals.forEach(r => r.classList.add('in'));
+  }
+
+  // FAQ: enforce one-open-at-a-time accordion
+  const items = document.querySelectorAll('.faq-item');
+  items.forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (item.open) items.forEach(o => { if (o !== item) o.open = false; });
+    });
+  });
+</script>
+
+</body>
+</html>
